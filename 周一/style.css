@@ -1,0 +1,132 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #2d2d5e;
+    overflow: hidden;
+}
+
+/* 画布区域 */
+.canvas {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    cursor: default;
+}
+
+/* 初始提示文字 */
+.intro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #b3b3ff;
+    font-family: "微软雅黑", sans-serif;
+}
+
+.logo {
+    width: 40px;
+    height: 30px;
+    background-color: #b3b3ff;
+    border-radius: 20px 20px 0 20px;
+    margin: 0 auto 10px;
+}
+
+.intro h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.intro p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.intro .tips {
+    font-size: 14px;
+    margin-top: 8px;
+    opacity: 0.8;
+}
+
+.intro .tips span {
+    color: #fff;
+    font-weight: bold;
+}
+
+/* 元素数量显示 */
+.count {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    color: #b3b3ff;
+    font-family: "微软雅黑", sans-serif;
+    font-size: 14px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+/* 绘画元素样式 */
+.paint-element {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-family: "微软雅黑", sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    /* 入场动画 */
+    animation: fadeIn 0.4s ease forwards;
+    transform: scale(0);
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* 入场动画 */
+@keyframes fadeIn {
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* 消失动画 */
+@keyframes fadeOut {
+    to {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+.paint-element.remove {
+    animation: fadeOut 0.3s ease forwards;
+}
+
+/* 形状样式 */
+.shape-circle {
+    border-radius: 50%;
+}
+
+.shape-square {
+    border-radius: 4px;
+}
+
+.shape-round {
+    border-radius: 10px;
+}
+
+.shape-triangle {
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-bottom: 40px solid;
+    /* 三角形文字定位 */
+    margin-top: -35px;
+    margin-left: -10px;
+}
